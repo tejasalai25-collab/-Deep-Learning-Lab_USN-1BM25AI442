@@ -112,11 +112,17 @@ def show_feature_maps(model, image):
 def grad_cam(model, image, layer_name=None):
     import matplotlib.pyplot as plt
     convs = [l for l in model.layers if isinstance(l, layers.Conv2D)]
-    if not convs:
-        print("No Conv2D layer available for Grad-CAM.")
-        return
-    target = model.get_layer(layer_name) if layer_name else convs[-1]
-    grad_model = tf.keras.models.Model(model.inputs, [target.output, model.output])
+    if convs:
+        target = model.get_layer(layer_name) if layer_name else convs[-1]
+        activation_output = target.output
+    else:
+        # For a transfer model, use the output feature tensor of the nested backbone.
+        nested = next((l for l in model.layers if isinstance(l, tf.keras.Model)), None)
+        if nested is None:
+            print("No convolutional feature layer available for Grad-CAM.")
+            return
+        activation_output = nested.output
+    grad_model = tf.keras.models.Model(model.inputs, [activation_output, model.output])
     img = tf.convert_to_tensor(image[None, ...])
     with tf.GradientTape() as tape:
         conv_out, preds = grad_model(img)
