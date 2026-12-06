@@ -56,3 +56,24 @@ python program-02/program_02_cnn_cifar10.py
 ```
 
 By default, a subset of CIFAR-10 is used to reduce runtime. Set `USE_FULL_DATASET = True` in the script to train on the full training split. The script saves `cifar10_cnn.keras` and `training_accuracy.png`.
+
+
+## Program 3 — Residual CNNs and Transfer Learning
+Folder: `program-03/`
+Run: `python program-03/program_03_residual_transfer_gradcam.py`
+Includes plain/residual CNN comparison, augmentation, batch normalization, frozen/partially fine-tuned MobileNetV2, feature maps, and Grad-CAM.
+
+## Program 4 — Multi-kernel 1D CNN for AG News
+Folder: `program-04/`
+Run: `python program-04/program_04_agnews_multikernel.py`
+Compares mean-pooled embeddings, multi-kernel word CNN, and a word-character feature fusion extension with ablation.
+
+## Program 5 — NumPy RNN and BPTT
+Folder: `program-05/`
+Run: `python program-05/program_05_numpy_rnn_mfcc.py`
+Includes NumPy BPTT, numerical gradient verification, hidden-state visualization, and spoken-digit classification when prepared MFCC data is supplied as `spoken_digits_mfcc.npz` containing `X` and `y`.
+
+## Program 6 — RNN, LSTM, GRU and Sentiment
+Folder: `program-06/`
+Run: `python program-06/program_06_rnn_lstm_gru.py`
+Includes a synthetic memory task, gradient stability demonstration, and masked sentiment models with parameter-count and training-time comparisons.
