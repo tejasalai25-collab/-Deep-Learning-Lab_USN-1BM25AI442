@@ -42,8 +42,9 @@ jobs:
           TF_CPP_MIN_LOG_LEVEL: "2"
           HF_HUB_DISABLE_PROGRESS_BARS: "1"
         run: |
-          set -o pipefail
+          set -euo pipefail
           mkdir -p "program-${{ matrix.program }}" "artifacts/program-${{ matrix.program }}"
+          trap 'cp -R "program-${{ matrix.program }}/." "artifacts/program-${{ matrix.program }}/" 2>/dev/null || true' EXIT
           case "${{ matrix.program }}" in
             01) python program-01/fashion_mnist_mlp_experiments.py 2>&1 | tee "program-01/run.log" ;;
             02)
@@ -56,7 +57,6 @@ jobs:
             05) python program-05/program_05_numpy_rnn_mfcc.py 2>&1 | tee "program-05/run.log" ;;
             06) python program-06/program_06_rnn_lstm_gru.py 2>&1 | tee "program-06/run.log" ;;
           esac
-          cp -R "program-${{ matrix.program }}/." "artifacts/program-${{ matrix.program }}/"
 
       - name: Upload program outputs
         if: always()
@@ -85,11 +85,6 @@ jobs:
 
       - name: Copy outputs into program folders
         run: |
-          for folder in collected/program-*; do
-            [ -d "$folder" ] || continue
-            cp -R "$folder/." "$folder"
-          done
-          # The downloaded folders already retain their program-XX paths.
           find collected -maxdepth 3 -type f -print
 
       - name: Commit generated outputs
