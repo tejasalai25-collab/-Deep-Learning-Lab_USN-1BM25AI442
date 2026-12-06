@@ -76,10 +76,20 @@ def transfer_experiments(x, y, xt, yt):
     inp = layers.Input((32,32,3))
     z = layers.Lambda(lambda a: tf.image.resize(a, (96,96)) * 255.0)(inp)
     z = layers.Lambda(tf.keras.applications.mobilenet_v2.preprocess_input)(z)
-    z = base(z, training=False)
+    # Keep the final convolutional feature map connected to the parent graph
+    # so Grad-CAM can compute gradients through the complete model.
+    base_with_activations = models.Model(
+        base.input,
+        [base.get_layer("out_relu").output, base.output],
+        name="mobilenet_features"
+    )
+    conv_features, z = base_with_activations(z, training=False)
     z = layers.GlobalAveragePooling2D()(z)
     out = layers.Dense(10, activation="softmax")(z)
     frozen = models.Model(inp, out, name="mobilenet_frozen")
+    frozen.grad_cam_model = models.Model(
+        inp, [conv_features, out], name="mobilenet_gradcam"
+    )
     frozen.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
     frozen.fit(x, y, validation_split=0.2, epochs=EPOCHS, batch_size=64, verbose=1)
     print("Frozen feature extractor test:", frozen.evaluate(xt, yt, verbose=0))
@@ -122,7 +132,9 @@ def grad_cam(model, image, layer_name=None):
             print("No convolutional feature layer available for Grad-CAM.")
             return
         activation_output = nested.output
-    grad_model = tf.keras.models.Model(model.inputs, [activation_output, model.output])
+    grad_model = getattr(model, "grad_cam_model", None)
+    if grad_model is None:
+        grad_model = tf.keras.models.Model(model.inputs, [activation_output, model.output])
     img = tf.convert_to_tensor(image[None, ...])
     with tf.GradientTape() as tape:
         conv_out, preds = grad_model(img)
