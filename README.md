@@ -1,79 +1,77 @@
-# Deep Learning Lab — USN 1BM25AI442
+# Deep Learning Lab — Continuous Evaluation
 
-Continuous Evaluation programs for the Deep Learning Lab.
+**Repository:** Deep Learning Lab  
+**Programs:** 01–06  
+**Language:** Python  
+**Frameworks:** TensorFlow/Keras, NumPy, Hugging Face Datasets
 
-## Programs currently included
+This repository contains six lab programs. Each program has its own folder with its Python source code and a short guide.
 
-### CE: Fashion-MNIST MLP experiments
-File: `program-01/fashion_mnist_mlp_experiments.py`
+## Repository structure
 
-This program demonstrates:
-- Batch, stochastic, and mini-batch gradient descent
-- SGD, SGD with momentum, Adam, RMSprop, and AdamW
-- Constant and scheduled learning rates
-- Overfitting analysis
-- Dropout, L2 regularization, and data augmentation
-- Early stopping
-- Plain MLP vs residual MLP
+| Folder | Program |
+|---|---|
+| `program-01/` | Fashion-MNIST MLP: optimizers, learning rates, regularization and residual MLP |
+| `program-02/` | NumPy convolution and pooling; CIFAR-10 CNN |
+| `program-03/` | Plain vs residual CNN; augmentation, batch normalization, transfer learning and Grad-CAM |
+| `program-04/` | Multi-kernel 1D CNN for AG News |
+| `program-05/` | NumPy RNN, backpropagation through time and spoken-digit MFCC pipeline |
+| `program-06/` | SimpleRNN, LSTM, GRU, gradient stability and sentiment classification |
 
 ## Setup
 
-Python 3.10+ is recommended.
+Use Python 3.10 or 3.11 in a virtual environment. A GPU is recommended for the CNN/transfer-learning experiments, but the scripts use configurable subsets to reduce runtime.
 
 ```bash
+git clone https://github.com/tejasalai25-collab/-Deep-Learning-Lab_USN-1BM25AI442.git
+cd -Deep-Learning-Lab_USN-1BM25AI442
+python -m venv .venv
+```
+
+Activate the environment:
+
+- Windows PowerShell: `.venv\Scripts\Activate.ps1`
+- macOS/Linux: `source .venv/bin/activate`
+
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+## Run a program
+
+Run one program at a time from the repository root:
+
+```bash
 python program-01/fashion_mnist_mlp_experiments.py
-```
-
-The script downloads Fashion-MNIST through TensorFlow/Keras. Configure the subset sizes, epochs, and batch sizes near the top of the script to suit your computer.
-
-## Experimental notes
-
-- The same fixed train/validation/test split and random seed are used across comparable runs.
-- Results are printed and saved to `results.csv`.
-- Data augmentation is applied only to training images.
-- Test data is reserved for final evaluation.
-- Accuracy values depend on the environment and training configuration; do not copy example values as measured results.
-
-## Adding other CE programs
-
-Add each additional lab program in a clearly named file and update this README with its aim, dependencies, and run command.
-
-
-## Program 2 — NumPy Convolution, Pooling, and CIFAR-10 CNN
-
-Folder: `program-02/`
-
-File: `program-02/program_02_cnn_cifar10.py`
-
-This program introduces the Hugging Face Hub, loads CIFAR-10 using the Hugging Face `datasets` library, inspects a public model card, implements 2-D convolution and max-pooling using NumPy, and trains a basic TensorFlow CNN for CIFAR-10 classification.
-
-Run:
-
-```bash
-pip install -r requirements.txt
 python program-02/program_02_cnn_cifar10.py
+python program-03/program_03_residual_transfer_gradcam.py
+python program-04/program_04_agnews_multikernel.py
+python program-05/program_05_numpy_rnn_mfcc.py
+python program-06/program_06_rnn_lstm_gru.py
 ```
 
-By default, a subset of CIFAR-10 is used to reduce runtime. Set `USE_FULL_DATASET = True` in the script to train on the full training split. The script saves `cifar10_cnn.keras` and `training_accuracy.png`.
+The first run may download datasets or pretrained weights, so an internet connection is required for those experiments. Read the README inside each program folder for program-specific details and input requirements.
 
+## Outputs and evidence
 
-## Program 3 — Residual CNNs and Transfer Learning
-Folder: `program-03/`
-Run: `python program-03/program_03_residual_transfer_gradcam.py`
-Includes plain/residual CNN comparison, augmentation, batch normalization, frozen/partially fine-tuned MobileNetV2, feature maps, and Grad-CAM.
+- Save generated plots, model files, logs, and measured metrics in the corresponding program folder under an `outputs/` directory.
+- Record the actual dataset/subset size, epochs, validation/test metrics, and observations after running each program.
+- Add screenshots of successful execution and important plots if your lab submission requires them.
+- Do not report placeholder or unexecuted values as experimental results.
 
-## Program 4 — Multi-kernel 1D CNN for AG News
-Folder: `program-04/`
-Run: `python program-04/program_04_agnews_multikernel.py`
-Compares mean-pooled embeddings, multi-kernel word CNN, and a word-character feature fusion extension with ablation.
+**Program 5 input note:** The optional spoken-digit classification stage expects `spoken_digits_mfcc.npz` with arrays `X` (shape N × T × F) and `y` (digit labels 0–9). Without this prepared MFCC file, the NumPy RNN/BPTT and gradient-check demonstrations can still be run, but the spoken-digit classification experiment cannot be completed.
 
-## Program 5 — NumPy RNN and BPTT
-Folder: `program-05/`
-Run: `python program-05/program_05_numpy_rnn_mfcc.py`
-Includes NumPy BPTT, numerical gradient verification, hidden-state visualization, and spoken-digit classification when prepared MFCC data is supplied as `spoken_digits_mfcc.npz` containing `X` and `y`.
+## Reproducibility
 
-## Program 6 — RNN, LSTM, GRU and Sentiment
-Folder: `program-06/`
-Run: `python program-06/program_06_rnn_lstm_gru.py`
-Includes a synthetic memory task, gradient stability demonstration, and masked sentiment models with parameter-count and training-time comparisons.
+Set the random seeds in the scripts before comparing experiments. Results may vary with hardware, TensorFlow version, dataset subset, and training configuration. Use the same settings when comparing models.
+
+## Automated check
+
+GitHub Actions checks Python syntax for all six program files when code is pushed. This check does not train the models or verify numerical accuracy; run the programs and record real outputs separately.
+
+## Academic integrity
+
+This repository contains implementation code and experiment scaffolding. Review the code, understand each experiment, execute it yourself, and be prepared to explain the methodology and results during evaluation.
