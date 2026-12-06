@@ -90,9 +90,14 @@ jobs:
       - name: Commit generated outputs
         run: |
           cp -R collected/program-* . 2>/dev/null || true
+          # Keep genuine generated plots in dedicated screenshot folders.
+          for folder in program-*/; do
+            mkdir -p "${folder}screenshots"
+            find "${folder}" -maxdepth 1 -type f -name "*.png" -exec cp {} "${folder}screenshots/" \;
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add program-*/run.log program-01/results.csv program-01/experiment_comparison.png program-02/training_accuracy.png program-03/feature_maps.png program-03/grad_cam.png program-04/ablation_results.csv program-05/hidden_state_evolution.png program-06/memory_task_comparison.csv program-06/sentiment_comparison.csv 2>/dev/null || true
+          git add program-*/run.log program-*/screenshots/*.png program-01/results.csv program-01/experiment_comparison.png program-02/training_accuracy.png program-03/feature_maps.png program-03/grad_cam.png program-04/ablation_results.csv program-05/hidden_state_evolution.png program-06/memory_task_comparison.csv program-06/sentiment_comparison.csv 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No generated output files to commit."
           else
