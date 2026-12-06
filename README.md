@@ -38,3 +38,21 @@ The script downloads Fashion-MNIST through TensorFlow/Keras. Configure the subse
 ## Adding other CE programs
 
 Add each additional lab program in a clearly named file and update this README with its aim, dependencies, and run command.
+
+
+## Program 2 — NumPy Convolution, Pooling, and CIFAR-10 CNN
+
+Folder: `program-02/`
+
+File: `program-02/program_02_cnn_cifar10.py`
+
+This program introduces the Hugging Face Hub, loads CIFAR-10 using the Hugging Face `datasets` library, inspects a public model card, implements 2-D convolution and max-pooling using NumPy, and trains a basic TensorFlow CNN for CIFAR-10 classification.
+
+Run:
+
+```bash
+pip install -r requirements.txt
+python program-02/program_02_cnn_cifar10.py
+```
+
+By default, a subset of CIFAR-10 is used to reduce runtime. Set `USE_FULL_DATASET = True` in the script to train on the full training split. The script saves `cifar10_cnn.keras` and `training_accuracy.png`.
