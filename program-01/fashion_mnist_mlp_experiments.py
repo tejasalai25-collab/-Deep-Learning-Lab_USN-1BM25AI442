@@ -220,6 +220,21 @@ for name, model in [
     results.append(result)
 
 df = pd.DataFrame(results)
-df.to_csv("results.csv", index=False)
-print("\nAll experiments complete. Results saved to results.csv")
+import os
+os.makedirs("program-01", exist_ok=True)
+df.to_csv("program-01/results.csv", index=False)
+
+# Plot the measured test accuracy for all experiments.
+import matplotlib.pyplot as plt
+plt.figure(figsize=(14, 6))
+plt.bar(df["experiment"], df["test_accuracy"])
+plt.xticks(rotation=75, ha="right")
+plt.ylabel("Test accuracy")
+plt.title("Fashion-MNIST MLP experiment comparison")
+plt.tight_layout()
+plt.savefig("program-01/experiment_comparison.png", dpi=150)
+plt.close()
+
+print("\\nAll experiments complete. Results saved to program-01/results.csv")
+print("Comparison graph saved to program-01/experiment_comparison.png")
 print(df.to_string(index=False))
