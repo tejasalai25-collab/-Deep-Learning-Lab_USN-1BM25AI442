@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Experiment outputs and large generated files
+outputs/
+*.keras
+*.h5
+*.npz
+*.png
+*.csv
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
