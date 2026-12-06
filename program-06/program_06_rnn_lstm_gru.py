@@ -14,6 +14,9 @@ def memory_data(n=6000,steps=30):
     # First bit is repeated as the final target after a long distractor sequence.
     x=np.random.randint(0,2,(n,steps,1)).astype("float32")
     y=x[:,0,0].astype("int32")
+    # Reserve the final time step as a query marker. The model must retain
+    # the first bit while processing distractor bits in the middle.
+    x[:,-1,0]=2.0
     return x,y
 
 def recurrent(kind,units=32):
