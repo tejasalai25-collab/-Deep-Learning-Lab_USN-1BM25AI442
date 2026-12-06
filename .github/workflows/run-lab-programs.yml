@@ -83,7 +83,7 @@ jobs:
           path: collected
           merge-multiple: true
 
-      - name: Copy outputs into program folders
+      - name: Inspect downloaded outputs
         run: |
           find collected -maxdepth 3 -type f -print
 
