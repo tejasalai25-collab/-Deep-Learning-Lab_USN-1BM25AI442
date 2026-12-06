@@ -5,7 +5,7 @@ Continuous Evaluation programs for the Deep Learning Lab.
 ## Programs currently included
 
 ### CE: Fashion-MNIST MLP experiments
-File: `fashion_mnist_mlp_experiments.py`
+File: `program-01/fashion_mnist_mlp_experiments.py`
 
 This program demonstrates:
 - Batch, stochastic, and mini-batch gradient descent
@@ -22,7 +22,7 @@ Python 3.10+ is recommended.
 
 ```bash
 pip install -r requirements.txt
-python fashion_mnist_mlp_experiments.py
+python program-01/fashion_mnist_mlp_experiments.py
 ```
 
 The script downloads Fashion-MNIST through TensorFlow/Keras. Configure the subset sizes, epochs, and batch sizes near the top of the script to suit your computer.
