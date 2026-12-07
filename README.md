@@ -78,7 +78,7 @@ Fashion-MNIST (torchvision), Rotten Tomatoes, CIFAR-10, AG News and IMDB (Huggin
 | Regularization (test accuracy) | baseline 0.8149, dropout 0.8172, L2 0.7999, augmentation 0.8163, combined 0.7945 |
 | Plain vs residual MLP, depth 8 / 24 | 0.7489 vs 0.8502 / 0.1000 (did not train) vs 0.8554 |
 
-**Program 2 – CIFAR-10 CNN:** test accuracy **0.8386**, macro F1 0.8382, 666,538 parameters, 25 epochs (131 s).
+**Program 2 – CIFAR-10 CNN:** test accuracy **0.8386**, macro F1 0.8382, 666,538 parameters, 25 epochs (92 s).
 
 **Program 3 – Residual CNNs and transfer learning (CIFAR-10, 2,000 test images)**
 

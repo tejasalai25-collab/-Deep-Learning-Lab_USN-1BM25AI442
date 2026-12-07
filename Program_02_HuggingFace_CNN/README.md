@@ -67,7 +67,7 @@ PyTorch 2.6 (Part E), scikit-learn (metrics), Matplotlib/seaborn. GPU: RTX 3070 
 cd Program_02_HuggingFace_CNN
 python program_02.py                       # or run Program_02.ipynb
 ```
-Demo mode trains 25 epochs (full mode: 60). **Execution time (demo, RTX 3070):** ≈ 3 min (≈ 5.5 min when CIFAR-10 is
+Demo mode trains 25 epochs (full mode: 60). **Execution time (demo, RTX 3070):** ≈ 2 min (≈ 5.5 min when CIFAR-10 is
 downloaded and decoded for the first time).
 
 ## 9. Output
@@ -126,7 +126,7 @@ Max pooling on [[1,3,2,1],[4,6,5,0],[3,1,9,2],[0,2,4,8]]: 2×2/stride 2 → [[6,
 | Macro recall | 0.8386 |
 | Macro F1 | 0.8382 |
 | Best validation accuracy | 0.8412 (epoch 21 of 25) |
-| Training time | 131 s on GPU |
+| Training time | 92 s on GPU |
 | Trainable parameters | 666,538 |
 
 | Class | Precision | Recall | F1 |

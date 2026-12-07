@@ -63,7 +63,7 @@ Console logs are written to `logs/program_XX_<mode>.txt` (git-ignored). A smoke 
 | Program | Time | Notes |
 |---|---|---|
 | 1 | ≈ 2 min | |
-| 2 | ≈ 3 min | ≈ 5.5 min including the first CIFAR-10 download |
+| 2 | ≈ 2 min | ≈ 5.5 min including the first CIFAR-10 download |
 | 3 | ≈ 117 min | TensorFlow, deterministic GPU kernels; 10 trained models (main, depth study, ablations, transfer learning) |
 | 4 | ≈ 5 min | |
 | 5 | ≈ 1 min | NumPy on CPU |

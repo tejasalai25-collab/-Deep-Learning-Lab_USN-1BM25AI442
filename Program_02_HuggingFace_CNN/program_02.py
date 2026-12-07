@@ -563,7 +563,7 @@ metrics: [accuracy, f1]
 # Model Card – CIFAR-10 Basic CNN (Program 2, 1BM25AI442)
 
 ## Model details
-* **Model name:** `cifar10-basic-cnn-1bm25ai434`
+* **Model name:** `cifar10-basic-cnn-1bm25ai442`
 * **Developed by:** Tejas Alai (USN 1BM25AI442), BMS College of Engineering – Deep Learning self-learning component.
 * **Architecture:** 5 convolution layers (3×3 kernels, 32-32-64-64-128 filters, ReLU) with 3 max-pooling
   layers, followed by Dense(256)–ReLU–Dropout(0.5)–Dense(10)–Softmax. {count_parameters(cnn):,} trainable parameters.
