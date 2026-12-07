@@ -1,0 +1,12 @@
+Model: Mean-pooled embedding (baseline)
+
+              precision    recall  f1-score   support
+
+       World     0.9258    0.9058    0.9157      1900
+      Sports     0.9586    0.9747    0.9666      1900
+    Business     0.8780    0.8863    0.8821      1900
+    Sci/Tech     0.8964    0.8921    0.8942      1900
+
+    accuracy                         0.9147      7600
+   macro avg     0.9147    0.9147    0.9147      7600
+weighted avg     0.9147    0.9147    0.9147      7600

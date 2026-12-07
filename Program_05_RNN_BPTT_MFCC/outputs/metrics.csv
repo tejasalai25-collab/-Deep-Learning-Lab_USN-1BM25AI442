@@ -1,0 +1,7 @@
+experiment,parameter,max_rel_error,max_abs_error,passed,run_mode,hidden,seq_len_T,features,epochs,best_epoch,batch_size,optimizer,lr,lr_halved_at_epochs,grad_clip,train_size,val_size,test_size,params,final_train_acc,best_val_acc,test_loss,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,train_time_s,seed
+gradient_check,Wxh,1.1022495898203844e-09,2.7673086044899264e-11,True,,,,,,,,,,,,,,,,,,,,,,,,
+gradient_check,Whh,1.173592788944059e-09,1.6499655808299707e-11,True,,,,,,,,,,,,,,,,,,,,,,,,
+gradient_check,bh,1.5042540485668775e-10,2.487995920397168e-11,True,,,,,,,,,,,,,,,,,,,,,,,,
+gradient_check,Why,7.602371104734141e-10,1.4885703780720405e-11,True,,,,,,,,,,,,,,,,,,,,,,,,
+gradient_check,by,8.027938238294545e-11,9.584590066058496e-12,True,,,,,,,,,,,,,,,,,,,,,,,,
+FSDD NumPy RNN,,,,,demo,64.0,61.0,13 MFCC + 13 delta,60.0,56.0,32.0,Adam (NumPy),0.002,"[30, 45]",5.0,2400.0,300.0,300.0,6474.0,0.99625,0.8833333333333333,0.5179929299871792,0.8833333333333333,0.8871704204817796,0.8833333333333334,0.8834820463051075,38.19847827500007,42.0

@@ -1,0 +1,10 @@
+Model: Stacked LSTM (2 layers)
+
+              precision    recall  f1-score   support
+
+    negative     0.8827    0.8649    0.8737     12500
+    positive     0.8676    0.8851    0.8763     12500
+
+    accuracy                         0.8750     25000
+   macro avg     0.8752    0.8750    0.8750     25000
+weighted avg     0.8752    0.8750    0.8750     25000

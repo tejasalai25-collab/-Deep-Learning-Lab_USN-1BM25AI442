@@ -1,23 +1,43 @@
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
+*.egg-info/
+
+# Virtual environments
 .venv/
 venv/
-.env
+env/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Experiment outputs and large generated files
-outputs/
-*.keras
-*.h5
-*.npz
-*.png
-*.csv
-*.log
+# Downloaded datasets and caches (re-downloaded automatically by the programs)
+data/
+hf_cache/
 
-# OS/editor
+# Large model checkpoints / temporary files
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.part
+*.tmp
+*.log
+tmp/
+logs/
+
+# OS / editor files
 .DS_Store
 Thumbs.db
+desktop.ini
 .vscode/
+.idea/
+
+# Secrets
+.env
+*.env
+secrets*
+*.pem
+*.key

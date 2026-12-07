@@ -1,7 +1,26 @@
-tensorflow>=2.15
-numpy>=1.24
-matplotlib>=3.7
-pandas>=2.0
-datasets>=2.18
-huggingface_hub>=0.23
-Pillow>=10.0
+# Deep Learning Self-Learning Lab (1BM25AI442) - Python 3.11
+# Install PyTorch first with the wheel matching your hardware (see docs/installation_guide.md), e.g.
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+torchvision==0.21.0
+numpy>=1.26,<3
+pandas>=2.2
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.4
+datasets>=3.0
+huggingface_hub>=0.25
+librosa>=0.10
+soundfile>=0.12
+jupyter>=1.0
+nbconvert>=7.16
+nbformat>=5.10
+ipykernel>=6.29
+pillow>=10.0
+tabulate>=0.9
+
+# Program 3 only (TensorFlow / Keras 3). With an NVIDIA GPU on Linux/WSL2 install
+#   pip install "tensorflow[and-cuda]==2.18.*"
+# in a separate environment: its CUDA/cuDNN wheels differ from the ones PyTorch pins (see docs/installation_guide.md).
+# Google Colab already ships TensorFlow.
+tensorflow>=2.16,<2.19

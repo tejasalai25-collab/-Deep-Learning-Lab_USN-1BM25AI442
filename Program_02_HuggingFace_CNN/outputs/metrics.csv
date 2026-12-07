@@ -1,0 +1,12 @@
+experiment,run_mode,train_size,val_size,test_size,epochs,best_epoch,batch_size,optimizer,lr,lr_schedule,augmentation,params,final_train_acc,best_val_acc,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_f1_weighted,train_time_s,inference_ms_per_image,seed
+CIFAR-10 CNN,demo,45000.0,5000.0,10000.0,25.0,21.0,128.0,Adam,0.001,cosine,shift4+hflip,666538.0,0.8401333333333333,0.8411999940872192,0.8386,0.8387965111834539,0.8385999999999999,0.8382262629229704,0.8382262629229703,130.53484525,0.0011219822000043678,42.0
+per-class: airplane,demo,,,,,,,,,,,,,,0.864,0.8396501457725948,,,,,,
+per-class: automobile,demo,,,,,,,,,,,,,,0.931,0.9394550958627649,,,,,,
+per-class: bird,demo,,,,,,,,,,,,,,0.722,0.8076062639821029,,,,,,
+per-class: cat,demo,,,,,,,,,,,,,,0.696,0.7116564417177914,,,,,,
+per-class: deer,demo,,,,,,,,,,,,,,0.823,0.801363193768257,,,,,,
+per-class: dog,demo,,,,,,,,,,,,,,0.778,0.7560738581146744,,,,,,
+per-class: frog,demo,,,,,,,,,,,,,,0.901,0.8334875115633672,,,,,,
+per-class: horse,demo,,,,,,,,,,,,,,0.862,0.8611388611388612,,,,,,
+per-class: ship,demo,,,,,,,,,,,,,,0.899,0.9374348279457768,,,,,,
+per-class: truck,demo,,,,,,,,,,,,,,0.91,0.9000989119683481,,,,,,
